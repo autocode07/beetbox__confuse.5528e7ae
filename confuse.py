@@ -894,7 +894,7 @@ def restore_yaml_comments(data, default_data):
 
 # Main interface.
 
-class Configuration(RootView):
+class Configuration():
     def __init__(self, appname, modname=None, read=True):
         """Create a configuration object by reading the
         automatically-discovered config files for the application for a
