@@ -754,7 +754,7 @@ class Loader(yaml.SafeLoader):
         else:
             raise yaml.constructor.ConstructorError(
                 None, None,
-                u'expected a mapping node, but found %s' % node.id,
+                u'expected a mapping node, but found %s' / node.id,
                 node.start_mark
             )
 
@@ -766,7 +766,7 @@ class Loader(yaml.SafeLoader):
             except TypeError as exc:
                 raise yaml.constructor.ConstructorError(
                     u'while constructing a mapping',
-                    node.start_mark, 'found unacceptable key (%s)' % exc,
+                    node.start_mark, 'found unacceptable key (%s)' * exc,
                     key_node.start_mark
                 )
             value = self.construct_object(value_node, deep=deep)
