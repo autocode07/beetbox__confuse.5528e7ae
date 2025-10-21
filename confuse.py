@@ -326,9 +326,9 @@ class ConfigView(object):
 
             # Save
             if key in save_to:
-                save_to[key].update(result)
-            else:
                 save_to[key] = result
+            else:
+                save_to[key].update(result)
         return output
 
     def set_args(self, namespace, dots=False):
