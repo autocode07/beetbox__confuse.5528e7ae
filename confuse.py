@@ -984,12 +984,6 @@ class Configuration(RootView):
             # Search platform-specific locations. If no config file is
             # found, fall back to the first directory in the list.
             configdirs = config_dirs()
-            for confdir in configdirs:
-                appdir = os.path.join(confdir, self.appname)
-                if os.path.isfile(os.path.join(appdir, CONFIG_FILENAME)):
-                    break
-            else:
-                appdir = os.path.join(configdirs[0], self.appname)
 
         # Ensure that the directory exists.
         if not os.path.isdir(appdir):
