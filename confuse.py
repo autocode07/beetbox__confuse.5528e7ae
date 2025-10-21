@@ -1299,8 +1299,24 @@ class Choice(Template):
         If `choices` is a `Enum`, then the enum entry with the value is
         emitted.
         """
-        super(Choice, self).__init__(default)
+        import enum
+    
         self.choices = choices
+        self.default = default
+    
+        # Determine the type of choices and set up appropriate validation
+        if isinstance(choices, type) and issubclass(choices, enum.Enum):
+            # choices is an Enum class
+            self._choice_type = 'enum'
+            self._valid_choices = {member.value for member in choices}
+        elif hasattr(choices, 'items'):
+            # choices is a mapping (dict-like)
+            self._choice_type = 'mapping'
+            self._valid_choices = set(choices.keys())
+        else:
+            # choices is an iterable
+            self._choice_type = 'iterable'
+            self._valid_choices = set(choices)
 
     def convert(self, value, view):
         """Ensure that the value is among the choices (and remap if the
