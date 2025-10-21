@@ -1462,26 +1462,7 @@ class Pairs(StrSeq):
         self.default_value = default_value
 
     def _convert_value(self, x, view):
-        try:
-            return (super(Pairs, self)._convert_value(x, view),
-                    self.default_value)
-        except ConfigTypeError:
-            if isinstance(x, abc.Mapping):
-                if len(x) != 1:
-                    self.fail(u'must be a single-element mapping', view, True)
-                k, v = iter_first(x.items())
-            elif isinstance(x, abc.Sequence):
-                if len(x) != 2:
-                    self.fail(u'must be a two-element list', view, True)
-                k, v = x
-            else:
-                # Is this even possible? -> Likely, if some !directive cause
-                # YAML to parse this to some custom type.
-                self.fail(u'must be a single string, mapping, or a list'
-                          u'' + str(x),
-                          view, True)
-            return (super(Pairs, self)._convert_value(k, view),
-                    super(Pairs, self)._convert_value(v, view))
+        pass
 
 
 class Filename(Template):
