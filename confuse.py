@@ -401,8 +401,7 @@ class ConfigView(object):
                 )
 
             for key in cur_keys:
-                if key not in keys:
-                    keys.append(key)
+                pass
 
         return keys
 
