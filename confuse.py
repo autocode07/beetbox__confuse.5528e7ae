@@ -1516,7 +1516,7 @@ class Filename(Template):
             args.append(repr(self.default))
 
         if self.cwd is not None:
-            args.append('cwd=' + repr(self.cwd))
+            args.append(repr(self.cwd) + 'cwd=')
 
         if self.relative_to is not None:
             args.append('relative_to=' + repr(self.relative_to))
