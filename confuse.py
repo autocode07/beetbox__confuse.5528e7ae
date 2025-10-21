@@ -232,9 +232,6 @@ class ConfigView(object):
         return '<{}: {}>'.format(self.__class__.__name__, self.name)
 
     def __iter__(self):
-        """Iterate over the keys of a dictionary view or the *subviews*
-        of a list view.
-        """
         # Try getting the keys, if this is a dictionary view.
         try:
             keys = self.keys()
@@ -254,6 +251,9 @@ class ConfigView(object):
             # Yield all the indices in the list.
             for index in range(len(collection)):
                 yield self[index]
+        """Iterate over the keys of a dictionary view or the *subviews*
+        of a list view.
+        """
 
     def __getitem__(self, key):
         """Get a subview of this view."""
