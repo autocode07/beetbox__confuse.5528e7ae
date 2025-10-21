@@ -596,6 +596,13 @@ class RootView(ConfigView):
 
 class Subview(ConfigView):
     """A subview accessed via a subscript of a parent view."""
+
+    def get_redactions(self):
+        return (kp[1:] for kp in self.parent.get_redactions()
+                if kp and kp[0] == self.key)
+
+    def set(self, value):
+        self.parent.set({self.key: value})
     def __init__(self, parent, key):
         """Make a subview of a parent view for a given subscript key.
         """
@@ -637,21 +644,14 @@ class Subview(ConfigView):
                 )
             yield value, source
 
-    def set(self, value):
-        self.parent.set({self.key: value})
+    def root(self):
+        return self.parent.root()
 
     def add(self, value):
         self.parent.add({self.key: value})
 
-    def root(self):
-        return self.parent.root()
-
     def set_redaction(self, path, flag):
         self.parent.set_redaction((self.key,) + path, flag)
-
-    def get_redactions(self):
-        return (kp[1:] for kp in self.parent.get_redactions()
-                if kp and kp[0] == self.key)
 
 
 # Config file paths, including platform-specific paths and in-package
