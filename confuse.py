@@ -237,7 +237,6 @@ class ConfigView(object):
         """
         # Try getting the keys, if this is a dictionary view.
         try:
-            keys = self.keys()
             for key in keys:
                 yield key
 
