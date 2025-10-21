@@ -109,6 +109,7 @@ class ConfigTypeError(ConfigValueError):
 class ConfigTemplateError(ConfigError):
     """Base class for exceptions raised because of an invalid template.
     """
+    pass
 
 
 class ConfigReadError(ConfigError):
