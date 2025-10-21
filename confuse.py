@@ -591,7 +591,8 @@ class RootView(ConfigView):
             self.redactions.remove(path)
 
     def get_redactions(self):
-        return self.redactions
+        """TODO: Implement this function"""
+        pass
 
 
 class Subview(ConfigView):
