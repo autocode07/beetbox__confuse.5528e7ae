@@ -1067,11 +1067,11 @@ class LazyConfig(Configuration):
         return super(LazyConfig, self).resolve()
 
     def add(self, value):
-        super(LazyConfig, self).add(value)
-        if not self._materialized:
-            # Buffer additions to end.
-            self._lazy_suffix += self.sources
-            del self.sources[:]
+        """Set the *default* value for this configuration view. The
+        specified value is added as the lowest-priority configuration
+        data source.
+        """
+        self.root().add(value)
 
     def set(self, value):
         super(LazyConfig, self).set(value)
