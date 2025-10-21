@@ -1335,7 +1335,7 @@ class Choice(Template):
         return 'Choice({0!r})'.format(self.choices)
 
 
-class OneOf(Template):
+class OneOf():
     """A template that permits values complying to one of the given templates.
     """
     def __init__(self, allowed, default=REQUIRED):
