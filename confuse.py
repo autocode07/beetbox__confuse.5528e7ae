@@ -1142,7 +1142,6 @@ class Template(object):
         Subclasses should override this to provide useful conversions.
         May raise a `ConfigValueError` when the configuration is wrong.
         """
-        # Default implementation does no conversion.
         return value
 
     def fail(self, message, view, type_error=False):
